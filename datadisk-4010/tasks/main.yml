@@ -1,0 +1,49 @@
+---
+- name: Create first partition (XFS)
+  parted:
+    device: "{{ data_disk_device }}"
+    number: 1
+    state: present
+    part_start: 1MiB
+    part_end: "{{ part1_size }}MiB"
+
+- name: Create second partition (EXT4)
+  parted:
+    device: "{{ data_disk_device }}"
+    number: 2
+    state: present
+    part_start: "{{ part1_size }}MiB"
+    part_end: "{{ (part1_size + part2_size) }}MiB"
+
+- name: Create filesystem XFS on partition 1
+  filesystem:
+    fstype: xfs
+    dev: "{{ data_disk_device }}1"
+
+- name: Create filesystem EXT4 on partition 2
+  filesystem:
+    fstype: ext4
+    dev: "{{ data_disk_device }}2"
+
+- name: Ensure mount points exist
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - "{{ part1_mount }}"
+    - "{{ part2_mount }}"
+
+- name: Mount partition 1 persistently
+  mount:
+    path: "{{ part1_mount }}"
+    src: "{{ data_disk_device }}1"
+    fstype: xfs
+    state: mounted
+
+- name: Mount partition 2 persistently
+  mount:
+    path: "{{ part2_mount }}"
+    src: "{{ data_disk_device }}2"
+    fstype: ext4
+    state: mounted

@@ -1,0 +1,18 @@
+---
+- name: Install Apache web server
+  package:
+    name: "{{ apache_service_name }}"
+    state: present
+
+- name: Create index.html based on hostname
+  copy:
+    src: "{{ inventory_hostname }}.html"
+    dest: "{{ html_dest_dir }}/index.html"
+    mode: "{{ file_permission }}"
+  notify: restart apache
+
+- name: Ensure Apache is started and enabled
+  service:
+    name: "{{ apache_service_name }}"
+    state: started
+    enabled: yes

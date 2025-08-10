@@ -1,0 +1,13 @@
+- name: Append custom block to /etc/profile
+  lineinfile:
+    path: /etc/profile
+    line: "#Test block added by Ansible……n01724010"
+    state: present
+    insertafter: EOF
+
+- name: Set TMOUT value in /etc/profile
+  lineinfile:
+    path: /etc/profile
+    line: "export TMOUT=1500"
+    state: present
+    insertafter: EOF

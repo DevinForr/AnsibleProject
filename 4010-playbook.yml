@@ -1,0 +1,10 @@
+---
+- name: Apply all 4010 roles on Linux nodes
+  hosts: all
+  become: yes
+
+  roles:
+    - profile-4010
+    - user-4010
+    - datadisk-4010
+    - webserver-4010

@@ -1,0 +1,8 @@
+---
+data_disk_device: /dev/sdc
+
+part1_size: 4096     # 4 GB
+part2_size: 5120     # 5 GB
+
+part1_mount: /part1
+part2_mount: /part2

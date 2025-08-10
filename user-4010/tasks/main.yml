@@ -1,0 +1,19 @@
+---
+- name: Create users and generate SSH keys
+  user:
+    name: "{{ item }}"
+    groups: "{{ group_name }},wheel"
+    append: yes
+    generate_ssh_key: yes
+    ssh_key_bits: "{{ ssh_key_bits }}"
+    ssh_key_type: "{{ ssh_key_type }}"
+    ssh_key_passphrase: ""
+    state: present
+  loop: "{{ users_list }}"
+
+- name: Fetch private key for user100
+  fetch:
+    src: "/home/user100/.ssh/id_rsa"
+    dest: "./user100_id_rsa"
+    flat: yes
+  when: "'user100' in users_list"

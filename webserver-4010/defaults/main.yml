@@ -1,0 +1,9 @@
+---
+apache_service_name: apache2
+nodes:
+  - vm1
+  - vm2
+  - vm3
+html_source_dir: "{{ playbook_dir }}/files"
+html_dest_dir: /var/www/html
+file_permission: '0444'
